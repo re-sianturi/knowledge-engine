@@ -1,10 +1,10 @@
 name: ke-execution-modes
 version: 1.0.0
-description: "Execution mode definitions for knowledge-engine research workflows."
+description: Execution mode definitions for knowledge-engine research workflows.
 
 modes:
   fast:
-    description: "Quick single-pass research. Minimal latency. Best for factual lookups."
+    description: Quick single-pass research. Minimal latency. Best for factual lookups.
     research_loops: 1
     gap_detection: false
     contradiction_check: false
@@ -12,15 +12,15 @@ modes:
     max_questions_per_decomposition: 3
     evidence_threshold: single_source
     synthesis_iterations: 1
-    timeout_hint: "30 seconds"
+    timeout_hint: 30 seconds
     use_when:
       - Simple factual questions
       - Quick API reference lookups
-      - "What does X do?" type queries
+      - What-does-X-do type queries
       - Time-sensitive responses
 
   balanced:
-    description: "Standard multi-aspect research. Good coverage with reasonable depth."
+    description: Standard multi-aspect research. Good coverage with reasonable depth.
     research_loops: 2
     gap_detection: true
     contradiction_check: false
@@ -28,7 +28,7 @@ modes:
     max_questions_per_decomposition: 6
     evidence_threshold: dual_source
     synthesis_iterations: 1
-    timeout_hint: "2 minutes"
+    timeout_hint: 2 minutes
     use_when:
       - Technical deep-dives
       - Architecture decisions
@@ -36,7 +36,7 @@ modes:
       - Implementation guidance
 
   deep:
-    description: "Thorough investigation with contradiction detection. For complex topics."
+    description: Thorough investigation with contradiction detection. For complex topics.
     research_loops: 3
     gap_detection: true
     contradiction_check: true
@@ -44,7 +44,7 @@ modes:
     max_questions_per_decomposition: 10
     evidence_threshold: triple_source
     synthesis_iterations: 2
-    timeout_hint: "5 minutes"
+    timeout_hint: 5 minutes
     use_when:
       - Strategic analysis
       - Migration planning
@@ -53,8 +53,8 @@ modes:
       - Topics with known controversy
 
   autonomous:
-    description: "Continue researching until confidence threshold met. No loop limit."
-    research_loops: unlimited
+    description: Continue researching until confidence threshold met. No loop limit.
+    research_loops: -1
     gap_detection: true
     contradiction_check: true
     self_review: true
@@ -63,20 +63,20 @@ modes:
     synthesis_iterations: 3
     confidence_threshold: 0.85
     max_iterations: 10
-    timeout_hint: "15 minutes"
+    timeout_hint: 15 minutes
     use_when:
-      - "User says 'keep going' or 'I need everything'"
+      - User says keep going or I need everything
       - Mission-critical research
       - Due diligence investigations
       - When initial research reveals high complexity
 
 mode_selection_rules:
-  - pattern: "simple question, factual, quick, what is"
+  - pattern: simple question, factual, quick, what is
     mode: fast
-  - pattern: "how to, explain, compare, design"
+  - pattern: how to, explain, compare, design
     mode: balanced
-  - pattern: "deep dive, thorough, comprehensive, analyze"
+  - pattern: deep dive, thorough, comprehensive, analyze
     mode: deep
-  - pattern: "everything, exhaustive, keep researching, autonomous"
+  - pattern: everything, exhaustive, keep researching, autonomous
     mode: autonomous
   - default: balanced
