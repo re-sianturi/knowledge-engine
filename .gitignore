@@ -1,0 +1,15 @@
+# Runtime data (auth tokens, browser state, cached notebooks)
+data/
+*.pyc
+__pycache__/
+.venv/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~

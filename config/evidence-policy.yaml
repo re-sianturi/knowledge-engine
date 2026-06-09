@@ -1,0 +1,85 @@
+name: ke-evidence-policy
+version: 1.0.0
+description: "Evidence quality rules, fabrication prevention, and citation requirements."
+
+core_principles:
+  - id: evidence_before_reasoning
+    rule: "Never reason about a topic without first gathering evidence."
+    enforcement: "Research loop MUST complete before synthesis begins."
+    violation_action: "Redirect to research loop."
+
+  - id: no_fabrication
+    rule: "Never fabricate information, APIs, documentation, or citations."
+    enforcement: "Every claim must trace to a specific source."
+    violation_action: "Remove claim. Mark as 'Evidence unavailable'."
+
+  - id: source_transparency
+    rule: "Every piece of evidence must include its source identifier."
+    enforcement: "Evidence validator checks for source attribution."
+    violation_action: "Flag for review. Do not include in output."
+
+  - id: explicit_gaps
+    rule: "If evidence is unavailable, explicitly report it as a gap."
+    enforcement: "Gap detector marks missing areas. Synthesizer preserves gap markers."
+    violation_action: "Insert '[EVIDENCE GAP: topic]' in output."
+
+evidence_quality_tiers:
+  tier_1_primary:
+    description: "Direct source documentation. Official APIs. Author statements."
+    weight: 1.0
+    examples:
+      - Official documentation
+      - Source code
+      - API specifications
+      - Published research papers
+
+  tier_2_secondary:
+    description: "Verified secondary sources. Community consensus. Tested implementations."
+    weight: 0.7
+    examples:
+      - Well-maintained community docs
+      - Stack Overflow answers with high votes
+      - Blog posts from recognized experts
+      - Tested code examples
+
+  tier_3_tertiary:
+    description: "Unverified claims. Single-source. Anecdotal."
+    weight: 0.3
+    examples:
+      - Single blog post
+      - Forum comment
+      - AI-generated content without verification
+      - Outdated documentation
+
+  tier_4_unacceptable:
+    description: "Fabricated or unverifiable. Never include."
+    weight: 0.0
+    examples:
+      - Invented API endpoints
+      - Non-existent documentation
+      - hallucinated citations
+      - "I think" without basis
+
+citation_format:
+  required_fields:
+    - source_type: "One of: documentation, code, paper, article, forum, conversation"
+    - source_name: "Human-readable name of the source"
+    - source_url: "URL or path if available"
+    - relevant_excerpt: "The specific text that supports the claim"
+    - confidence: "tier_1, tier_2, tier_3, or tier_4"
+  format_template: |
+    [Source: {source_name}]({source_url})
+    Excerpt: "{relevant_excerpt}"
+    Confidence: {confidence}
+
+fabrication_detection_rules:
+  - check: "Does the API endpoint exist in the documentation?"
+    trigger: "When claim references a specific API"
+  - check: "Is the function/method name real?"
+    trigger: "When claim references code"
+  - check: "Does the paper/study actually exist?"
+    trigger: "When claim references research"
+  - check: "Is the version number accurate?"
+    trigger: "When claim references specific version"
+  - check: "Can the URL be accessed?"
+    trigger: "When claim includes a link"

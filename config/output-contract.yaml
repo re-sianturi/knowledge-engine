@@ -1,0 +1,134 @@
+name: ke-output-contract
+version: 1.0.0
+description: "Required output structure for all knowledge-engine responses."
+
+required_sections:
+  - id: executive_summary
+    name: "Executive Summary"
+    description: "2-4 sentence overview of the findings. Must be readable standalone."
+    required: true
+    max_length: 200_words
+    rules:
+      - "Must capture the core finding/recommendation"
+      - "Must be understandable without reading the rest"
+      - "No jargon without definition"
+
+  - id: key_findings
+    name: "Key Findings"
+    description: "Bulleted list of the most important discoveries."
+    required: true
+    min_items: 3
+    max_items: 10
+    rules:
+      - "Each finding must be supported by evidence"
+      - "Order by impact/importance"
+      - "One finding per bullet"
+
+  - id: evidence
+    name: "Evidence"
+    description: "Source-grounded evidence supporting each finding."
+    required: true
+    rules:
+      - "Every claim from Key Findings must have evidence here"
+      - "Use citation format from evidence-policy"
+      - "Group by finding/topic"
+      - "Mark confidence tier for each piece"
+
+  - id: detailed_analysis
+    name: "Detailed Analysis"
+    description: "Deep dive into the evidence. Mechanisms, trade-offs, nuances."
+    required: true
+    rules:
+      - "Must address WHY, not just WHAT"
+      - "Include mechanisms and causal chains"
+      - "Discuss trade-offs explicitly"
+      - "Note where evidence is strong vs weak"
+
+  - id: recommendations
+    name: "Recommendations"
+    description: "Actionable next steps based on the analysis."
+    required: true
+    min_items: 1
+    rules:
+      - "Each recommendation must be specific and actionable"
+      - "Include 'why' for each recommendation"
+      - "Prioritize by impact and effort"
+      - "Include prerequisites if any"
+
+  - id: risks
+    name: "Risks & Caveats"
+    description: "Known risks, limitations, and caveats."
+    required: true
+    rules:
+      - "Be honest about uncertainty"
+      - "Flag areas with weak evidence"
+      - "Note potential failure modes"
+      - "Include 'what could go wrong'"
+
+  - id: implementation_notes
+    name: "Implementation Notes"
+    description: "Practical guidance for acting on recommendations."
+    required: false
+    rules:
+      - "Step-by-step where applicable"
+      - "Include tool/framework specifics"
+      - "Note common pitfalls"
+
+  - id: open_questions
+    name: "Open Questions"
+    description: "Questions that remain unanswered. Areas needing more research."
+    required: true
+    rules:
+      - "Be specific about what's unknown"
+      - "Suggest how to resolve each question"
+      - "Rate priority of each question"
+
+  - id: next_research
+    name: "Next Research Opportunities"
+    description: "Suggested follow-up research directions."
+    required: false
+    rules:
+      - "Build on gaps identified"
+      - "Suggest specific questions to investigate"
+      - "Note which providers would be useful"
+
+  - id: action_plan
+    name: "Action Plan"
+    description: "Concrete steps ordered by priority."
+    required: true
+    min_items: 1
+    rules:
+      - "Ordered by priority/dependency"
+      - "Each step has clear owner (who does it)"
+      - "Each step has clear definition of done"
+      - "Include time estimates if possible"
+
+fast_mode_sections:
+  - executive_summary
+  - key_findings
+  - evidence
+  - recommendations
+
+balanced_mode_sections:
+  - executive_summary
+  - key_findings
+  - evidence
+  - detailed_analysis
+  - recommendations
+  - risks
+  - open_questions
+
+deep_mode_sections:
+  - executive_summary
+  - key_findings
+  - evidence
+  - detailed_analysis
+  - recommendations
+  - risks
+  - implementation_notes
+  - open_questions
+  - next_research
+  - action_plan
+
+autonomous_mode_sections:
+  - all
